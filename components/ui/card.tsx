@@ -67,7 +67,8 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="card-content"
       className={cn("px-6", className)}
       {...props}
-    />
+    >
+    </div>
   )
 }
 
