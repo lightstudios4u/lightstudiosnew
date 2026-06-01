@@ -1,195 +1,124 @@
 "use client";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Check,
-  Sparkles,
-  Globe,
-  Palette,
-  Zap,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative min-h-[92vh] flex flex-col items-center justify-center overflow-hidden text-center px-4 py-24">
+      {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl" />
-        <div className="absolute -right-24 top-24 h-80 w-80 rounded-full bg-sky-200/40 blur-3xl" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage: "radial-gradient(circle, #6b7280 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
+        <div className="absolute -left-60 -top-60 h-[600px] w-[600px] rounded-full bg-emerald-500/10 blur-[120px]" />
+        <div className="absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-sky-500/8 blur-[100px]" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[300px] w-[900px] rounded-full bg-emerald-500/8 blur-[80px]" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1 text-xs text-neutral-700 shadow-sm"
-            >
-              <Sparkles className="h-4 w-4 text-emerald-600" />
-              Brand, web, and growth for small businesses
-            </motion.div>
+      {/* Eyebrow */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="inline-flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900/80 backdrop-blur-sm px-4 py-1.5 text-xs font-medium text-neutral-400 shadow-sm"
+      >
+        <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
+        Brand, web &amp; growth — built for small businesses
+      </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.05 }}
-              className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl"
-            >
-              We build modern websites and brands that{" "}
-              <span className="text-emerald-700">convert</span>.
-            </motion.h1>
+      {/* Main headline */}
+      <motion.h1
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.08 }}
+        className="mt-7 text-[clamp(3rem,10vw,7rem)] font-black tracking-tighter leading-[0.88] max-w-4xl"
+      >
+        Websites that{" "}
+        <span className="text-emerald-500">convert</span>.{" "}
+        <br className="hidden sm:block" />
+        Brands that{" "}
+        <span className="text-emerald-500">stick</span>.
+      </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600"
-            >
-              Light Studios helps small businesses look legit online: clean
-              web design, compelling branding, and social content that
-              actually moves the needle.
-            </motion.p>
+      {/* Subhead */}
+      <motion.p
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.2 }}
+        className="mt-8 max-w-lg text-lg leading-relaxed text-neutral-400"
+      >
+        Light Studios helps small businesses look legit online — clean design,
+        compelling branding, and content that actually moves the needle.
+      </motion.p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button
-                className="bg-emerald-600 hover:bg-emerald-700"
-                size="lg"
-                asChild
-              >
-                <a href="#contact" className="flex items-center gap-2">
-                  Start a project <ArrowRight className="h-4 w-4" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#work">See examples</a>
-              </Button>
+      {/* CTAs */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.3 }}
+        className="mt-10 flex flex-col sm:flex-row gap-4 items-center"
+      >
+        <Button
+          className="bg-emerald-600 hover:bg-emerald-500 h-12 px-8 text-base rounded-full"
+          asChild
+        >
+          <a href="#contact" className="flex items-center gap-2">
+            Start a project <ArrowRight className="h-4 w-4" />
+          </a>
+        </Button>
+        <Button
+          variant="outline"
+          className="h-12 px-8 text-base rounded-full border-neutral-700 text-neutral-300 hover:bg-neutral-800 hover:text-white"
+          asChild
+        >
+          <a href="#work">See our work</a>
+        </Button>
+      </motion.div>
+
+      {/* Stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.42 }}
+        className="mt-20 flex flex-wrap items-center justify-center gap-10"
+      >
+        {[
+          { value: "5+", label: "Projects delivered" },
+          { value: "100%", label: "Client satisfaction" },
+          { value: "2–4 wk", label: "Avg. turnaround" },
+        ].map((stat) => (
+          <div key={stat.label} className="text-center">
+            <div className="text-3xl font-black text-white tracking-tighter">
+              {stat.value}
             </div>
-
-            <div className="mt-6 grid gap-2 text-sm text-neutral-600">
-              {[
-                "Fast, responsive, and accessible builds",
-                "Brand direction + identity systems",
-                "Copy, SEO basics, and launch support",
-              ].map((t) => (
-                <div key={t} className="flex items-start gap-2">
-                  <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-emerald-50 text-emerald-700">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{t}</span>
-                </div>
-              ))}
+            <div className="text-xs text-neutral-500 mt-1 font-medium uppercase tracking-wide">
+              {stat.label}
             </div>
           </div>
+        ))}
+      </motion.div>
 
-          {/* Hero mock */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.05 }}
-            className="relative"
-          >
-            <div className="rounded-3xl border bg-white p-4 shadow-xl">
-              <div className="flex items-center justify-between rounded-2xl border bg-neutral-50 px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <div className="h-2.5 w-2.5 rounded-full bg-red-300" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-yellow-300" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-green-300" />
-                </div>
-                <div className="text-xs text-neutral-500">
-                  lightstudios.co
-                </div>
-              </div>
-
-              <div className="mt-4 grid gap-4">
-                <Card className="rounded-2xl">
-                  <CardContent className="p-5">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div className="text-xs text-neutral-500">
-                          Launch snapshot
-                        </div>
-                        <div className="mt-1 text-lg font-semibold">
-                          A site that looks premium and loads fast
-                        </div>
-                        <div className="mt-2 text-sm text-neutral-600">
-                          Mobile-first layout, crisp messaging, and a simple
-                          funnel.
-                        </div>
-                      </div>
-                      <div className="grid h-10 w-10 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
-                        <Zap className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-3 gap-3">
-                      {[
-                        { label: "Speed", value: "A" },
-                        { label: "Clarity", value: "A+" },
-                        { label: "SEO", value: "B+" },
-                      ].map((m) => (
-                        <div
-                          key={m.label}
-                          className="rounded-xl border bg-white p-3"
-                        >
-                          <div className="text-xs text-neutral-500">
-                            {m.label}
-                          </div>
-                          <div className="mt-1 text-xl font-semibold">
-                            {m.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <Card className="rounded-2xl">
-                    <CardContent className="p-5">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Globe className="h-4 w-4 text-emerald-600" />
-                        Web design
-                      </div>
-                      <p className="mt-2 text-sm text-neutral-600">
-                        Sleek, modern pages that make people trust you in 5
-                        seconds.
-                      </p>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="rounded-2xl">
-                    <CardContent className="p-5">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Palette className="h-4 w-4 text-emerald-600" />
-                        Branding
-                      </div>
-                      <p className="mt-2 text-sm text-neutral-600">
-                        Logos, type, color, and a system your business can
-                        grow with.
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-6 -left-6 hidden rounded-3xl border bg-white/70 p-4 shadow-lg backdrop-blur md:block">
-              <div className="flex items-center gap-2 text-sm font-medium">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                Practical + measurable
-              </div>
-              <div className="mt-1 text-xs text-neutral-600">
-                Clear deliverables. No mystery meat.
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.6 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <span className="text-[10px] uppercase tracking-widest text-neutral-600 font-medium">
+          Scroll
+        </span>
+        <motion.div
+          animate={{ y: [0, 7, 0] }}
+          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+          className="h-5 w-[2px] rounded-full bg-neutral-700"
+        />
+      </motion.div>
     </section>
   );
 }

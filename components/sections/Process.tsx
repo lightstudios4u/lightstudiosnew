@@ -7,7 +7,7 @@ export function Process() {
       <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
         How we work
       </h2>
-      <p className="mt-2 max-w-2xl text-sm text-neutral-600">
+      <p className="mt-2 max-w-2xl text-sm text-neutral-400">
         We keep it straightforward: clarify the goal, ship clean work, iterate
         with feedback.
       </p>
@@ -37,11 +37,11 @@ export function Process() {
         ].map((p) => (
           <Card key={p.step} className="rounded-3xl">
             <CardContent className="p-6">
-              <div className="text-xs font-semibold text-emerald-700">
+              <div className="text-xs font-semibold text-emerald-500">
                 {p.step}
               </div>
               <div className="mt-2 text-base font-semibold">{p.title}</div>
-              <div className="mt-2 text-sm text-neutral-600">{p.desc}</div>
+              <div className="mt-2 text-sm text-neutral-400">{p.desc}</div>
             </CardContent>
           </Card>
         ))}
